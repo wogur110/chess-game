@@ -78,11 +78,11 @@ def copy_notes(old: dict, new: dict, *, protect_destination: bool):
             and all(row[k] == old_row[k] for k in ("games", "pv", "score_cp", "mate"))
         )
         if unchanged:
-            for lang in ("en", "ko"):
-                if old_row[lang]:
-                    if protect_destination and row[lang] and row[lang] != old_row[lang]:
-                        raise ValueError("Conflicting translations at destination. Choose a new --output.")
-                    row[lang] = old_row[lang]
+            for field in ("en", "ko", "illustration"):
+                if old_row.get(field):
+                    if protect_destination and row.get(field) and row[field] != old_row[field]:
+                        raise ValueError("Conflicting lesson material at destination. Choose a new --output.")
+                    row[field] = old_row[field]
         elif protect_destination:
             raise ValueError("Destination has notes for changed evidence. Choose a new --output.")
 

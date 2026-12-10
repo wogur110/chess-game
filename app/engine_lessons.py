@@ -23,10 +23,23 @@ class EngineLesson:
     depth: int
     games: int
     white_evaluation: str
+    illustration: tuple[chess.Move, ...] = ()
+    targets: tuple[chess.Square, ...] = ()
 
     @property
     def note(self) -> str:
         return self.ko if current_language() == "ko" else self.en
+
+
+def _read_moves(board: chess.Board, codes: list) -> tuple[chess.Move, ...]:
+    moves = []
+    for code in codes:
+        move = chess.Move.from_uci(code)
+        if not board.is_legal(move):
+            raise ValueError("Illegal move in lesson")
+        board.push(move)
+        moves.append(move)
+    return tuple(moves)
 
 
 @lru_cache(maxsize=1)
@@ -71,19 +84,23 @@ def load_engine_lessons(
             if not board.is_valid():
                 continue
             key = (board.epd(), uci)
-            moves = []
-            for code in [uci, *pv]:
-                move = chess.Move.from_uci(code)
-                if move not in board.legal_moves:
-                    raise ValueError("Illegal move in lesson")
-                board.push(move)
-                moves.append(move)
+            _read_moves(board, [uci])
             if not pv and not board.is_game_over():
                 continue
+            replies = _read_moves(board.copy(stack=False), pv)
         except (TypeError, ValueError):
             continue
+        illustration = targets = ()
+        example = row.get("illustration")
+        if isinstance(example, dict):
+            try:
+                illustration = _read_moves(board, example["moves"])
+                targets = tuple(chess.parse_square(sq) for sq in example.get("targets", []))
+            except (KeyError, TypeError, ValueError):
+                illustration = targets = ()
         evaluation = format_score_white(chess.engine.PovScore(score, chess.WHITE))
-        lessons[key] = EngineLesson(en, ko, tuple(moves[1:]), name, depth, games, evaluation)
+        lessons[key] = EngineLesson(en, ko, replies, name, depth, games, evaluation,
+                                    illustration, targets)
     return lessons
 
 

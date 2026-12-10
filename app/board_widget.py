@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from typing import Optional
 
 import chess
@@ -108,6 +109,7 @@ class BoardWidget(QWidget):
         self._board = chess.Board()
         self._orientation: chess.Color = chess.WHITE
         self._last_move: Optional[chess.Move] = None
+        self._marked_squares: tuple[chess.Square, ...] = ()
         self._movable: list[chess.Color] = [chess.WHITE]
         self._suggestions: list = []
         self._show_hints = True
@@ -148,10 +150,11 @@ class BoardWidget(QWidget):
         return "move"
 
     def set_position(self, board: chess.Board, last_move: Optional[chess.Move],
-                     animate: bool):
+                     animate: bool, *, marked_squares: Iterable[chess.Square] = ()):
         prev = self._board
         self._board = board.copy(stack=False)
         self._last_move = last_move
+        self._marked_squares = tuple(marked_squares)
         self._coach_arrow = None
         self._threat_moves = []   # stale for the new position; re-sent by analysis
         if last_move is not None and prev.piece_at(last_move.from_square) is not None:
@@ -445,7 +448,10 @@ class BoardWidget(QWidget):
                 color.setAlpha(190 if rank == 0 else 115)
                 width = s * (0.15 if rank == 0 else 0.11)
                 self._paint_arrow(painter, self._threat_moves[rank], color, width)
-            self._paint_hanging_rings(painter, s)
+            self._paint_square_rings(painter, s, self._hanging_squares())
+
+        if self._marked_squares:
+            self._paint_square_rings(painter, s, self._marked_squares)
 
         # Coach refutation arrow (red, on top of the suggestions)
         if self._coach_arrow is not None and not self._dragging:
@@ -530,13 +536,13 @@ class BoardWidget(QWidget):
                 out.append(square)
         return out
 
-    def _paint_hanging_rings(self, painter: QPainter, s: int):
+    def _paint_square_rings(self, painter: QPainter, s: int, squares: Iterable[chess.Square]):
         color = QColor(theme.THREAT_ARROW)
         color.setAlpha(200)
         painter.setPen(QPen(color, max(2.5, s * 0.055)))
         painter.setBrush(Qt.NoBrush)
         radius = s * 0.44
-        for square in self._hanging_squares():
+        for square in squares:
             center = QRectF(self._square_rect(square)).center()
             painter.drawEllipse(center, radius, radius)
 

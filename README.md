@@ -91,6 +91,14 @@ python main.py
   explanation** to reveal the example. Other positions have written opening
   notes or explanations of the changes on the board. Select an earlier move
   to reread its note.
+- **Replay examples** — select **▶ Stockfish example** to step through a line on
+  a separate board or click its notation to jump to a move. In the Ruy Lopez
+  note for `3.Bb5`, selecting `5...Qd4` highlights the attacked knight on e5
+  and pawn on e4. Close the replay to return to your study position.
+- **Compare candidate moves** — choose two legal moves from the study board or
+  from any playable position in a replay. Explore both boards side by side
+  with notes, evaluations from White's perspective, and sample replies. Local
+  Stockfish analyzes moves that have no bundled analysis.
 - **Demo and drill** — step through any line, then drill it as White or Black
   (wrong moves get the correct arrow and a miss counter), or drill freely
   against the whole book. One click continues the position vs the AI.

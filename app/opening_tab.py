@@ -4,13 +4,15 @@ and explore variations with masters win-rate statistics."""
 from __future__ import annotations
 
 import random
+import re
 from enum import Enum
+from html import escape
 from typing import Optional
 
 import chess
 from PySide6.QtCore import QRectF, QSignalBlocker, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath
-from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QComboBox, QDialog, QFrame, QHBoxLayout, QLabel,
                                QLineEdit, QPushButton, QScrollArea,
                                QSizePolicy, QSplitter, QToolButton,
                                QTreeWidget, QTreeWidgetItem, QVBoxLayout,
@@ -22,9 +24,30 @@ from .engine_lessons import engine_lesson
 from .i18n import tr
 from .opening_book import BookMove, OpeningBook, OpeningLine, load_book
 from .opening_commentary import describe_move
+from .opening_compare import CandidateComparisonDialog
 from .opening_notes import opening_note
+from .opening_replay import OpeningReplayDialog
 
 DRAW_COLOR = "#8b95a5"
+
+
+def _linked_example(note: str, after: chess.Board, moves: tuple[chess.Move, ...]) -> str:
+    """Link the authored SAN in reading order to its ply in the validated example."""
+    replay = after.copy(stack=False)
+    parts = []
+    offset = 0
+    for ply, move in enumerate(moves, 1):
+        san = replay.san(move)
+        replay.push(move)
+        token = re.compile(r"(?<![A-Za-z0-9])(?:\d+\.(?:\.\.)?\s*)?"
+                           + re.escape(san) + r"(?![A-Za-z0-9])")
+        match = token.search(note, offset)
+        if match is None:
+            continue
+        parts.append(escape(note[offset:match.start()]))
+        parts.append(f'<a href="lesson/{ply}" style="color:{theme.ACCENT}">{escape(match[0])}</a>')
+        offset = match.end()
+    return "".join(parts) + escape(note[offset:])
 
 
 class _Hint:
@@ -341,12 +364,16 @@ class OpeningStudyTab(QWidget):
         side.addLayout(note_row)
         self.note_label = QLabel()
         self.note_label.setWordWrap(True)
-        self.note_label.setTextFormat(Qt.PlainText)
+        links = Qt.LinksAccessibleByMouse | Qt.LinksAccessibleByKeyboard
+        self.note_label.setTextInteractionFlags(links)
+        self.note_label.linkActivated.connect(self._open_replay)
         side.addWidget(self.note_label)
         self.engine_line_label = QLabel()
         self.engine_line_label.setObjectName("SubtleLabel")
         self.engine_line_label.setWordWrap(True)
-        self.engine_line_label.setTextFormat(Qt.PlainText)
+        self.engine_line_label.setTextFormat(Qt.RichText)
+        self.engine_line_label.setTextInteractionFlags(links)
+        self.engine_line_label.linkActivated.connect(self._open_replay)
         side.addWidget(self.engine_line_label)
         self.reveal_note_button = QPushButton(tr("Show full explanation"))
         self.reveal_note_button.setToolTip(tr("Read the full note and see the engine continuation"))
@@ -364,9 +391,15 @@ class OpeningStudyTab(QWidget):
         self.games_label.setObjectName("SubtleLabel")
         side.addWidget(self.games_label)
 
+        moves_header = QHBoxLayout()
         moves_title = QLabel(tr("BOOK MOVES"))
         moves_title.setObjectName("SectionTitle")
-        side.addWidget(moves_title)
+        moves_header.addWidget(moves_title, 1)
+        self.compare_button = QPushButton(tr("Compare moves"))
+        self.compare_button.setToolTip(tr("Compare two legal moves from the current board"))
+        self.compare_button.clicked.connect(lambda: self._open_comparison(self._board, self))
+        moves_header.addWidget(self.compare_button)
+        side.addLayout(moves_header)
         self.moves_panel = BookMovesPanel()
         self.moves_panel.setStyleSheet("background: transparent;")
         scroll = QScrollArea()
@@ -504,7 +537,9 @@ class OpeningStudyTab(QWidget):
         self._update_arrows(moves)
         self._update_nav_state()
         self.back_button.setEnabled(bool(self._history))
-        self.continue_button.setEnabled(not self._board.is_game_over())
+        playable = not self._board.is_game_over()
+        self.continue_button.setEnabled(playable)
+        self.compare_button.setEnabled(playable and self._board.legal_moves.count() >= 2)
 
     def _refresh_move_text(self):
         history = tuple(self._history)
@@ -530,17 +565,22 @@ class OpeningStudyTab(QWidget):
         self.note_selector.setEnabled(bool(entries))
         self._show_move_note(self.note_selector.currentIndex())
 
+    def _board_before_note(self, index: int) -> chess.Board:
+        board = self._board.copy()
+        while len(board.move_stack) > index:
+            board.pop()
+        return board
+
     def _show_move_note(self, index: int, *, reveal: bool = False):
         self.engine_line_label.clear()
         self.engine_line_label.hide()
         self.reveal_note_button.hide()
+        self.note_label.setTextFormat(Qt.PlainText)
         self.note_label.setToolTip("")
         if index < 0:
             self.note_label.setText(tr("Explanations appear as moves are played."))
             return
-        before = self._board.copy()
-        while len(before.move_stack) > index:
-            before.pop()
+        before = self._board_before_note(index)
         move = self._history[index]
         lesson = engine_lesson(before, move)
         if lesson is None:
@@ -551,7 +591,12 @@ class OpeningStudyTab(QWidget):
             self.reveal_note_button.show()
             return
 
-        self.note_label.setText(lesson.note)
+        before.push(move)
+        if lesson.illustration:
+            self.note_label.setTextFormat(Qt.RichText)
+            self.note_label.setText(_linked_example(lesson.note, before, lesson.illustration))
+        else:
+            self.note_label.setText(lesson.note)
         source = tr("AI-written note. {engine} calculated the example at depth {depth} "
                     "and evaluated the position after the move at {score} for White. "
                     "This move appeared {games} times in master play.",
@@ -559,11 +604,63 @@ class OpeningStudyTab(QWidget):
                     games=f"{lesson.games:,}")
         self.note_label.setToolTip(source)
         if lesson.pv:
-            before.push(move)
-            self.engine_line_label.setText(tr("Stockfish example · {line}",
-                                              line=before.variation_san(lesson.pv)))
-            self.engine_line_label.setToolTip(source)
+            caption = tr("Stockfish example · {line}", line=before.variation_san(lesson.pv))
+            self.engine_line_label.setText(f'<a href="engine" style="color:{theme.ACCENT}">'
+                                           f'▶ {escape(caption)}</a>')
+            self.engine_line_label.setToolTip(tr("Replay this line on the board"))
             self.engine_line_label.show()
+
+    def _open_replay(self, link: str):
+        index = self.note_selector.currentIndex()
+        if index < 0 or not self.reveal_note_button.isHidden():
+            return
+        position = self._board_before_note(index)
+        move = self._history[index]
+        lesson = engine_lesson(position, move)
+        if lesson is None:
+            return
+        position.push(move)
+        if link == "engine" and lesson.pv:
+            line, ply, targets = lesson.pv, 0, ()
+            title = tr("Stockfish example")
+        elif re.fullmatch(r"lesson/[0-9]+", link):
+            line, ply, targets = lesson.illustration, int(link.split("/")[1]), lesson.targets
+            if not 1 <= ply <= len(line):
+                return
+            title = tr("Example from the explanation")
+        else:
+            return
+        dialog = OpeningReplayDialog(position, line, self.board_widget.orientation(),
+                                     self, note=lesson.note, title=title, targets=targets)
+        dialog.replay.set_ply(ply)
+        dialog.compareRequested.connect(lambda board: self._open_comparison(
+            board, dialog, line[dialog.replay.ply] if dialog.replay.ply < len(line) else None))
+        self._open_study_dialog(dialog)
+
+    def _open_comparison(self, position: chess.Board, parent: QWidget,
+                         preferred_move: chess.Move | None = None):
+        if position.is_game_over() or position.legal_moves.count() < 2:
+            return
+        dialog = CandidateComparisonDialog(position, book=self.book,
+                                           orientation=self.board_widget.orientation(),
+                                           preferred_move=preferred_move, parent=parent)
+        self._open_study_dialog(dialog)
+
+    def _open_study_dialog(self, dialog: QDialog):
+        # A drill opponent may already be waiting on its single-shot timer.
+        # Resume that reply only after the outermost study window closes.
+        if (dialog.parentWidget() is self and self._mode == Mode.DRILL
+                and self._board.turn != self._drill_side):
+            self._bump()
+            generation = self._generation
+
+            def resume_reply(_result):
+                if self._generation == generation and self._mode == Mode.DRILL:
+                    self._schedule_reply()
+
+            dialog.finished.connect(resume_reply)
+        dialog.setAttribute(Qt.WA_DeleteOnClose)
+        dialog.open()
 
     def _update_arrows(self, moves: list[BookMove]):
         if not self._show_arrows or self._mode == Mode.DRILL:

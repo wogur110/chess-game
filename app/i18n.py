@@ -186,6 +186,14 @@ TRANSLATIONS: dict[str, dict[str, str]] = {"ko": {
         "이 게임의 실수에서 퍼즐 {added}개를 추가했습니다 — "
         "전술 탭에서 다시 훈련하세요",
 
+    # ---- opening replay ----
+    "Example replay": "예시 수순 재생",
+    "Return to opening study": "오프닝 학습으로 돌아가기",
+    "Compare moves here": "여기서 후보 수 비교",
+    "Select a move to see its position": "수를 누르면 해당 포지션으로 이동합니다",
+    "Previous move": "이전 수",
+    "Next move": "다음 수",
+
     # ---- board widget ----
     "Promotion": "프로모션",
     "Promote to:": "승격할 기물:",
@@ -200,6 +208,11 @@ TRANSLATIONS: dict[str, dict[str, str]] = {"ko": {
     "Show full explanation": "전체 해설 보기",
     "Read the full note and see the engine continuation": "자세한 해설과 엔진의 예시 수순을 봅니다",
     "Stockfish example · {line}": "Stockfish 예시 수순 · {line}",
+    "Replay this line on the board": "보드에서 이 수순을 재생합니다",
+    "Stockfish example": "Stockfish 예시 수순",
+    "Example from the explanation": "해설 속 수순",
+    "Compare moves": "후보 수 비교",
+    "Compare two legal moves from the current board": "현재 보드에서 둘 수 있는 두 수를 비교합니다",
     "AI-written note. {engine} calculated the example at depth {depth} "
     "and evaluated the position after the move at {score} for White. "
     "This move appeared {games} times in master play.":
@@ -260,6 +273,16 @@ TRANSLATIONS: dict[str, dict[str, str]] = {"ko": {
         "AI와 이어서 게임을 끝내 보세요!",
     "Board reset — pick an opening or explore freely.":
         "보드 초기화 — 오프닝을 고르거나 자유롭게 탐색하세요.",
+
+    "Compare candidate moves": "후보 수 비교",
+    "{side} to move · move {number}": "{number}수째 · {side} 차례",
+    "Candidate A": "후보 A",
+    "Candidate B": "후보 B",
+    "Close comparison": "비교 닫기",
+    "Stockfish · evaluation for White {score}": "Stockfish · 백 기준 평가 {score}",
+    "Game result · {result}": "대국 결과 · {result}",
+    "Analyzing with Stockfish…": "Stockfish 분석 중…",
+    "Stockfish analysis unavailable": "Stockfish 분석을 사용할 수 없습니다",
 
     # ---- tactics tab ----
     "MY MISTAKES": "내 실수",

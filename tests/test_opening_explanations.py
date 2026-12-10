@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import chess
+from PySide6.QtGui import QTextDocument
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
@@ -158,7 +159,9 @@ class StudyTabTests(unittest.TestCase):
         self.assertEqual(tab.note_selector.currentText(), "3. Bb5")
         before = position("e4 e5 Nf3 Nc6")
         spanish = engine_lesson(before, before.parse_san("Bb5"))
-        self.assertEqual(tab.note_label.text(), spanish.note)
+        document = QTextDocument()
+        document.setHtml(tab.note_label.text())
+        self.assertEqual(document.toPlainText(), spanish.note)
         self.assertIn("백 기준", tab.note_label.toolTip())
         self.assertIn(spanish.white_evaluation, tab.note_label.toolTip())
         after = position("e4 e5 Nf3 Nc6 Bb5")
