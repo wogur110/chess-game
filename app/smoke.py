@@ -32,6 +32,7 @@ def run_smoke(timeout_ms: int = 30000) -> int:
         from PySide6.QtWidgets import QApplication
 
         from app.engine_manager import EngineManager
+        from app.engine_lessons import engine_lesson
         from app.game_controller import PlayerKind
         from app.main_window import MainWindow
 
@@ -52,6 +53,9 @@ def run_smoke(timeout_ms: int = 30000) -> int:
         if window.opening_tab.book is None:
             raise RuntimeError(
                 "opening database (app/data/openings.json.gz) failed to load")
+        first_lesson = engine_lesson(chess.Board(), chess.Move.from_uci("e2e4"))
+        if first_lesson is None or not first_lesson.pv:
+            raise RuntimeError("bundled opening lessons failed to load")
         if window.tactics_tab.pack is None or not len(window.tactics_tab.pack):
             raise RuntimeError(
                 "puzzle pack (app/data/puzzles_rush.json.gz) failed to load")

@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "source": "TWIC 1549-1648 (both players >= 2200)",
+  "games_used": 322965,
+  "engine": {
+    "name": "Stockfish 18",
+    "depth": 16,
+    "score_pov": "white"
+  },
+  "lessons": [
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
+      "uci": "e2e4",
+      "games": 147896,
+      "pv": [
+        "e7e5",
+        "g1f3",
+        "b8c6"
+      ],
+      "score_cp": 45,
+      "mate": null,
+      "en": "The pawn on e4 controls d5 and clears a diagonal for the f1 bishop. If Black mirrors it with ...e5, the two pawns block each other's advance. White can then bring the g1 knight to f3, attacking the black pawn from the side.",
+      "ko": "e4 폰이 d5를 통제하고 f1 비숍이 나올 대각선을 엽니다. 흑도 e5에 폰을 세우면 두 폰은 서로 앞길을 막습니다. 이때 백은 g1 나이트를 f3로 전개하면서 옆에서 e5 폰을 공격할 수 있습니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
+      "uci": "d2d4",
+      "games": 104503,
+      "pv": [
+        "g8f6",
+        "c2c4",
+        "e7e6"
+      ],
+      "score_cp": 36,
+      "mate": null,
+      "en": "The queen on d1 already protects the pawn on d4. After ...Nf6, White has time to bring a second pawn into the fight. The c-pawn takes aim at d5 from c4 and leaves room for the b1 knight to develop behind it.",
+      "ko": "d폰을 두 칸 밀어도 d1 퀸이 뒤에서 d4를 지킵니다. 덕분에 백은 다른 폰도 중앙 싸움에 보탤 여유가 있습니다. 흑이 나이트를 f6에 전개하면 c폰을 c4까지 밀어 d5를 겨누고, 그 뒤의 c3은 b1 나이트의 전개 칸으로 남길 수 있습니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -",
+      "uci": "g8f6",
+      "games": 63297,
+      "pv": [
+        "c2c4",
+        "e7e6",
+        "b1c3"
+      ],
+      "score_cp": 30,
+      "mate": null,
+      "en": "The knight on f6 controls e4, so a second white pawn there could be captured. In the example White expands on the other side with c4, then brings the b1 knight to c3 where it can support e4.",
+      "ko": "f6 나이트는 백이 d4 옆에 e4 폰까지 세우면 그 폰을 잡을 수 있습니다. 예시에서 백은 먼저 c4로 공간을 넓힙니다. 이어 b1 나이트가 c3에 나오면 e4 전진에도 지원이 생깁니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+      "uci": "c7c5",
+      "games": 60658,
+      "pv": [
+        "g1f3",
+        "b8c6",
+        "d2d4"
+      ],
+      "score_cp": 37,
+      "mate": null,
+      "en": "Black challenges White's center from the c-file. If White pushes d4, the c5 pawn can trade for White's d-pawn, leaving Black's own d- and e-pawns available for the central fight. Watch how both knights aim at d4 in the example.",
+      "ko": "흑은 c파일에서 백의 중앙에 도전합니다. 백이 d4를 두면 흑은 c5 폰을 백의 d폰과 교환하고 자기 d폰과 e폰은 중앙 싸움에 남겨 둘 수 있습니다. 예시에서 양쪽 나이트도 d4를 겨누는 이유입니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -",
+      "uci": "g1f3",
+      "games": 49442,
+      "pv": [
+        "b8c6",
+        "d2d4",
+        "c5d4"
+      ],
+      "score_cp": 49,
+      "mate": null,
+      "en": "From f3 the knight can recapture on d4. That makes a d-pawn advance against c5 possible. In the example Black plays ...Nc6 and answers d4 with ...cxd4. White already has a knight ready to take back in the center.",
+      "ko": "f3은 d4에서 되잡을 수 있는 자리입니다. 예시처럼 흑이 나이트를 c6에 전개하면 백은 d폰을 d4로 밀어 c5 폰과 맞붙을 수 있습니다. 흑이 c폰으로 잡더라도 백 나이트가 이미 되잡을 준비를 마쳤습니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -",
+      "uci": "c2c4",
+      "games": 40766,
+      "pv": [
+        "e7e6",
+        "g2g3",
+        "d7d5"
+      ],
+      "score_cp": 35,
+      "mate": null,
+      "en": "The c-pawn passes c3 before the b1 knight can block its route. From c4 it controls d5. When Black occupies d5 with a pawn in the example, White can capture it from the side.",
+      "ko": "b1 나이트를 먼저 c3에 두면 c폰의 길이 막힙니다. 백은 폰을 먼저 c4까지 보내 d5를 겨누고 나이트의 전개 자리도 남깁니다. 예시처럼 흑 d폰이 d5에 올라오면 c4 폰으로 잡는 선택이 생깁니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
+      "uci": "g1f3",
+      "games": 38924,
+      "pv": [
+        "d7d5",
+        "d2d4",
+        "e7e6"
+      ],
+      "score_cp": 35,
+      "mate": null,
+      "en": "White develops a knight while keeping both central pawns at home. From f3 it already supports d4. After Black takes space with ...d5, White can put a protected pawn on d4 in a single move.",
+      "ko": "백은 중앙 폰의 배치를 미뤄 두고 나이트부터 전개합니다. f3 나이트가 벌써 d4를 지키고 있어서, 예시처럼 흑이 d5로 공간을 차지해도 백은 한 수 만에 d4에 보호받는 폰을 세울 수 있습니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+      "uci": "e7e5",
+      "games": 38712,
+      "pv": [
+        "g1f3",
+        "b8c6",
+        "f1b5"
+      ],
+      "score_cp": 35,
+      "mate": null,
+      "en": "The pawn on e5 controls d4 and opens the f8 bishop's diagonal. It also gives White a target. In the example White develops the g1 knight with an attack on e5, and Black develops the b8 knight to defend it.",
+      "ko": "e5 폰이 d4를 통제하고 f8 비숍의 대각선을 엽니다. 중앙에 나온 이 폰은 백의 표적이기도 합니다. 예시에서는 백이 나이트를 f3로 전개해 e5를 공격하고, 흑도 나이트를 c6에 전개해 같은 폰을 지킵니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -",
+      "uci": "g1f3",
+      "games": 35458,
+      "pv": [
+        "b8c6",
+        "f1b5",
+        "a7a6"
+      ],
+      "score_cp": 47,
+      "mate": null,
+      "en": "The g1 knight joins the game with an immediate attack on the undefended e5 pawn. After ...Nc6 supplies a defender, White can switch targets by playing Bb5 to attack that very knight.",
+      "ko": "g1 나이트를 전개하는 한 수로 아직 수비가 없는 e5 폰을 공격합니다. 흑이 나이트를 c6에 전개해 폰을 지키면 표적이 달라집니다. 이제 백은 비숍을 b5에 놓아 수비를 맡은 나이트를 공격할 수 있습니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -",
+      "uci": "b8c6",
+      "games": 30534,
+      "pv": [
+        "f1b5",
+        "a7a6",
+        "b5a4"
+      ],
+      "score_cp": 41,
+      "mate": null,
+      "en": "Black saves the e5 pawn by developing a piece. The knight on c6 also controls d4. White's bishop can challenge that knight from b5, so Black may have to spend time deciding whether to drive the bishop back.",
+      "ko": "e5 폰을 지키면서 b8 나이트까지 전개합니다. c6 나이트는 백 d폰이 전진할 d4도 통제합니다. 예시에서 백이 비숍을 b5에 두는 까닭은 이 두 역할을 맡은 나이트를 압박하기 위해서입니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -",
+      "uci": "d7d5",
+      "games": 28608,
+      "pv": [
+        "c2c4",
+        "e7e6",
+        "b1c3"
+      ],
+      "score_cp": 35,
+      "mate": null,
+      "en": "The d5 pawn keeps a white pawn from settling on e4 unchallenged. White can question it with c4 instead. After ...e6 supports d5, a knight on c3 adds a second attack against the same pawn.",
+      "ko": "d5 폰이 e4를 겨누므로 백이 중앙에 두 번째 폰을 세우려면 수비가 필요합니다. 백에게는 c4로 d5 폰 자체를 공격하는 길도 있습니다. 예시에서는 흑 e폰이 d5를 지키자 백이 c3 나이트로 공격을 하나 더 보탭니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -",
+      "uci": "e7e6",
+      "games": 26091,
+      "pv": [
+        "g2g3",
+        "f8b4",
+        "c1d2"
+      ],
+      "score_cp": 36,
+      "mate": null,
+      "en": "Moving the e-pawn makes two ideas possible. It supports a future ...d5, and it opens the f8 bishop's route to b4. Both d2 and c3 are empty here, so if White spends a move on g3 the bishop can give check from b4.",
+      "ko": "e폰을 한 칸 밀면 d5 전진을 지원하면서 f8 비숍이 b4로 나갈 길도 열립니다. 지금은 d2와 c3이 모두 비어 있습니다. 예시처럼 백이 g3를 두면 흑 비숍은 b4에서 대각선을 따라 e1 킹에 체크를 걸 수 있습니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -",
+      "uci": "d7d6",
+      "games": 22297,
+      "pv": [
+        "d2d4",
+        "g8f6",
+        "b1c3"
+      ],
+      "score_cp": 51,
+      "mate": null,
+      "en": "The d6 pawn protects c5 and controls e5. This helps Black develop the g8 knight to f6 with an attack on e4. A white pawn trying to chase it with e5 would step onto a square guarded by d6.",
+      "ko": "d6 폰은 c5 폰을 지키는 동시에 e5도 통제합니다. 두 번째 역할 덕분에 g8 나이트가 f6에 나오기 편해집니다. 그곳에서 e4를 공격하는 나이트를 백이 e5로 쫓으려 하면 흑의 d6 폰이 잡을 수 있기 때문입니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -",
+      "uci": "c2c4",
+      "games": 20017,
+      "pv": [
+        "e7e5",
+        "g2g3",
+        "g8f6"
+      ],
+      "score_cp": 21,
+      "mate": null,
+      "en": "The c-pawn stakes a claim to d5 while White's d- and e-pawns stay flexible. Against ...e5, White can play g3 and prepare Bg2. From g2 the bishop would look down another diagonal toward d5.",
+      "ko": "c폰으로 d5를 먼저 견제하고 d폰과 e폰은 제자리에 남겨 둡니다. 흑이 e5로 중앙을 차지하면 백은 예시처럼 g3로 비숍이 들어갈 칸을 마련할 수 있습니다. 비숍이 g2에 자리 잡으면 긴 대각선을 따라 같은 d5를 겨눕니다."
+    },
+    {
+      "epd": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -",
+      "uci": "c2c4",
+      "games": 18819,
+      "pv": [
+        "e7e6",
+        "b1c3",
+        "g8f6"
+      ],
+      "score_cp": 28,
+      "mate": null,
+      "en": "White offers a flank pawn to draw Black's d5 pawn away from the center. Black can also keep that pawn in place with ...e6. In that case Nc3 adds pressure to d5 and the next black knight can help defend it.",
+      "ko": "백은 측면 c폰을 내주고 흑의 중앙 d5 폰을 그 자리에서 끌어내려 합니다. 흑은 예시처럼 e6로 받쳐 폰을 d5에 유지할 수도 있습니다. 그러면 백의 Nc3과 흑의 ...Nf6는 같은 d5 폰을 놓고 공격과 수비를 더하는 수가 됩니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+      "uci": "c7c6",
+      "games": 16324,
+      "pv": [
+        "d2d4",
+        "d7d5",
+        "e4e5"
+      ],
+      "score_cp": 37,
+      "mate": null,
+      "en": "The c6 pawn is a support for ...d5. If e4 takes on d5, Black can recapture with this pawn. When White advances e5 instead, the d-pawn has already cleared d7 and the c8 bishop has a route out through f5.",
+      "ko": "c6 폰의 임무는 흑의 d5 전진을 받치는 것입니다. 백 e폰이 d5에서 잡으면 c6 폰으로 되잡을 수 있습니다. 예시처럼 백이 e5로 지나가면 d7은 이미 비어 있어 흑의 c8 비숍이 f5로 나올 길이 열립니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+      "uci": "e7e6",
+      "games": 16197,
+      "pv": [
+        "d2d4",
+        "d7d5",
+        "b1c3"
+      ],
+      "score_cp": 39,
+      "mate": null,
+      "en": "The e6 pawn will protect a black pawn on d5. That lets Black challenge e4 even if White takes more space with d4. Look at the cost for the c8 bishop. Even after d7 clears, its diagonal ends at its own pawn on e6.",
+      "ko": "e6 폰이 d5를 지켜 주므로 백이 d4까지 공간을 넓혀도 흑은 d폰을 밀어 e4에 도전할 수 있습니다. 대신 c8 비숍의 길이 좁아집니다. d7이 비어도 그다음 칸인 e6에 자기 폰이 있기 때문입니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq -",
+      "uci": "d7d5",
+      "games": 15897,
+      "pv": [
+        "d2d4",
+        "e7e6",
+        "c2c4"
+      ],
+      "score_cp": 38,
+      "mate": null,
+      "en": "With White's central pawns still at home, Black occupies d5 and controls e4. White's f3 knight already supports d4. In the example White uses that support to establish a d-pawn, then attacks d5 from the side with c4.",
+      "ko": "백의 중앙 폰이 아직 출발 칸에 있는 동안 흑이 d5를 차지해 e4를 통제합니다. 백에게는 f3 나이트가 지키는 d4가 있습니다. 예시에서는 그 칸에 폰을 세운 뒤 c4로 흑 d5 폰의 옆을 공격합니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq -",
+      "uci": "g8f6",
+      "games": 15391,
+      "pv": [
+        "c2c4",
+        "e7e6",
+        "d2d4"
+      ],
+      "score_cp": 30,
+      "mate": null,
+      "en": "The knights look symmetrical, but they support different pawn advances. Black's f6 knight guards d5 and controls e4, while White's f3 knight guards d4. White can use that support after expanding on the queenside with c4.",
+      "ko": "두 나이트가 대칭으로 나왔지만 맡은 칸은 다릅니다. 흑 f6 나이트는 d5와 e4를, 백 f3 나이트는 d4와 e5를 통제합니다. 예시에서 백은 c폰을 먼저 내보낸 뒤 나이트의 지원을 받으며 d4에 폰을 세웁니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+      "uci": "d2d4",
+      "games": 15326,
+      "pv": [
+        "c5d4",
+        "f3d4",
+        "g8f6"
+      ],
+      "score_cp": 55,
+      "mate": null,
+      "en": "White challenges the c5 pawn while the f3 knight can recapture. After ...cxd4 and Nxd4, the pawn exchange leaves White's knight in the center. Black's ...Nf6 then targets the white pawn on e4.",
+      "ko": "f3 나이트가 되잡을 수 있을 때 d폰을 밀어 c5 폰에 도전합니다. 예시처럼 폰을 교환하면 백 나이트가 중앙의 d4를 차지합니다. 이어 흑이 ...Nf6로 공격하는 대상은 그 나이트가 아니라 중앙에 남은 e4 폰입니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -",
+      "uci": "c5d4",
+      "games": 15036,
+      "pv": [
+        "f3d4",
+        "g8f6",
+        "b1c3"
+      ],
+      "score_cp": 37,
+      "mate": null,
+      "en": "The c5 pawn captures White's central d-pawn. After the knight recaptures on d4, Black has both central pawns and a half-open c-file facing c2. White, in return, has a developed knight in the middle of the board.",
+      "ko": "흑은 c5 폰으로 백의 중앙 d폰을 잡습니다. 백 나이트가 d4에서 되잡으면 흑은 중앙 폰 두 개를 그대로 보유하고, c파일에는 백의 c2 폰만 남습니다. 백이 그 교환으로 얻은 것은 중앙에 자리 잡은 나이트입니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -",
+      "uci": "d7d5",
+      "games": 14383,
+      "pv": [
+        "b1c3",
+        "g8f6",
+        "c1g5"
+      ],
+      "score_cp": 39,
+      "mate": null,
+      "en": "Backed by e6, the d-pawn attacks White's e4 pawn. White can keep the pawn on e4 by developing the b1 knight to c3. When ...Nf6 adds another attacker, Bg5 puts pressure on that knight along the diagonal to Black's queen.",
+      "ko": "e6 폰의 지원을 받아 흑 d폰이 e4를 공격합니다. 백은 b1 나이트를 c3에 전개해 폰을 e4에 유지할 수 있습니다. 예시에서 ...Nf6로 공격이 하나 더 붙자 백은 Bg5로 응수합니다. 그 비숍과 흑 d8 퀸 사이에 f6 나이트가 놓입니다."
+    },
+    {
+      "epd": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+      "uci": "f1b5",
+      "games": 14232,
+      "pv": [
+        "a7a6",
+        "b5a4",
+        "g8f6"
+      ],
+      "score_cp": 46,
+      "mate": null,
+      "en": "The bishop attacks the c6 knight that guards e5. Exchanging that defender still leaves a tactic to watch for. After 3...a6 4.Bxc6 dxc6 5.Nxe5, Black has 5...Qd4, attacking both the knight on e5 and the pawn on e4.",
+      "ko": "비숍이 e5 폰을 지키는 c6 나이트를 공격합니다. 여기서 나이트를 교환해도 e5 폰을 바로 얻는 것은 아닙니다. 3...a6 4.Bxc6 dxc6 5.Nxe5까지 두면 흑에게 5...Qd4가 있습니다. 퀸이 e5 나이트와 e4 폰을 동시에 공격합니다."
+    },
+    {
+      "epd": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -",
+      "uci": "d2d4",
+      "games": 14198,
+      "pv": [
+        "d7d5",
+        "b1c3",
+        "g8f6"
+      ],
+      "score_cp": 45,
+      "mate": null,
+      "en": "White takes the space Black has left on d4. When ...d5 attacks e4, White can advance the e-pawn, exchange it, or keep it in place. The example shows the last plan, using Nc3 to defend e4 while developing.",
+      "ko": "흑이 비워 둔 d4까지 백이 공간을 차지합니다. 흑이 ...d5로 e4를 공격하면 백은 e폰을 밀거나 교환할 수도, 그 자리에 지킬 수도 있습니다. 예시의 Nc3은 마지막 선택으로, 나이트 전개와 e4 수비를 한 수에 해결합니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq -",
+      "uci": "f3d4",
+      "games": 13938,
+      "pv": [
+        "g8f6",
+        "b1c3",
+        "a7a6"
+      ],
+      "score_cp": 34,
+      "mate": null,
+      "en": "Recapturing with the knight puts a piece on d4 without exposing the queen to a developing ...Nc6. Black's next target in the example is the pawn on e4. After ...Nf6 the other white knight can develop to c3 to defend it.",
+      "ko": "나이트로 되잡으면 d4에 기물을 세우면서 퀸은 d1에 둘 수 있습니다. 퀸으로 되잡았다면 흑은 나이트를 c6에 전개하며 퀸을 공격할 수 있습니다. 예시에서 흑은 대신 ...Nf6로 e4 폰을 겨누고, 백은 다른 나이트를 c3에 전개해 지킵니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -",
+      "uci": "g8f6",
+      "games": 13689,
+      "pv": [
+        "b1c3",
+        "a7a6",
+        "c1g5"
+      ],
+      "score_cp": 29,
+      "mate": null,
+      "en": "Black develops the knight with a threat against e4. The white knight on d4 cannot defend that pawn. In the example White brings the other knight to c3, protecting e4 and developing a piece in one move.",
+      "ko": "흑은 나이트를 전개하면서 e4 폰을 공격합니다. d4 나이트는 그 폰을 지킬 수 없습니다. 예시에서 백이 다른 나이트를 c3로 꺼내는 것은 전개와 수비를 한 수에 해결하기 위해서입니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -",
+      "uci": "g1f3",
+      "games": 13319,
+      "pv": [
+        "e7e6",
+        "c2c4",
+        "d7d5"
+      ],
+      "score_cp": 27,
+      "mate": null,
+      "en": "The knight defends d4 and controls e5. White can wait to see how Black sets up before choosing a pawn structure. In the example White follows with c4, ready to challenge a black pawn on d5.",
+      "ko": "f3 나이트로 d4 폰을 지키고 e5를 통제합니다. 백은 흑의 배치를 한 수 더 본 뒤 중앙 폰을 어떻게 놓을지 정할 수 있습니다. 예시에서는 c폰을 c4까지 밀어 흑이 d5에 폰을 세울 때에 대비합니다."
+    },
+    {
+      "epd": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq -",
+      "uci": "b1c3",
+      "games": 12990,
+      "pv": [
+        "a7a6",
+        "f1e2",
+        "e7e5"
+      ],
+      "score_cp": 44,
+      "mate": null,
+      "en": "The f6 knight is attacking e4. The knight from b1 defends that pawn from c3 without dislodging the knight on d4. In the example Black later challenges the d4 knight directly by advancing the e-pawn to e5.",
+      "ko": "흑 f6 나이트가 e4 폰을 노리자 백은 b1 나이트를 꺼내 그 폰을 지킵니다. d4 나이트는 중앙에 그대로 남습니다. 예시에서 흑은 나중에 e폰을 e5로 밀어 이 나이트를 직접 공격합니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -",
+      "uci": "b8c6",
+      "games": 12237,
+      "pv": [
+        "f1b5",
+        "g7g6",
+        "e1g1"
+      ],
+      "score_cp": 38,
+      "mate": null,
+      "en": "Black develops a knight to help the c5 pawn fight for d4. White can challenge that pressure without pushing a pawn. In the example the bishop goes to b5 and attacks the knight itself.",
+      "ko": "c6 나이트가 c5 폰과 함께 d4를 겨눕니다. 백에게는 폰을 밀지 않고도 이 압박에 대응할 방법이 있습니다. 예시처럼 비숍을 b5로 보내 d4를 노리는 나이트를 직접 공격하는 것입니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -",
+      "uci": "g1f3",
+      "games": 12122,
+      "pv": [
+        "d7d5",
+        "b1c3",
+        "c7c5"
+      ],
+      "score_cp": 30,
+      "mate": null,
+      "en": "The f3 knight protects d4. With White's other knight still on b1, a bishop check from b4 would find c3 empty. In the example White waits until a black pawn occupies d5 before developing the second knight to attack it.",
+      "ko": "f3 나이트가 d4 폰을 지킵니다. b1 나이트의 전개를 미뤘기 때문에 지금 흑이 비숍을 b4로 보내더라도 c3에서 핀에 묶을 나이트가 없습니다. 예시에서 백은 흑 폰이 d5에 자리 잡은 뒤에야 두 번째 나이트를 꺼내 그 폰을 공격합니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -",
+      "uci": "d2d4",
+      "games": 11814,
+      "pv": [
+        "d7d5",
+        "e4e5",
+        "c8f5"
+      ],
+      "score_cp": 45,
+      "mate": null,
+      "en": "White puts a second pawn beside e4 while Black is preparing to strike from d5. If the e-pawn advances to e5 in response, the pawn on d4 will protect it.",
+      "ko": "흑이 d5 전진을 준비하는 동안 백은 e4 옆에 d폰을 나란히 세웁니다. 흑이 d5로 도전했을 때 백 e폰이 e5까지 전진하면 d4 폰이 그 뒤를 받칩니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -",
+      "uci": "b1c3",
+      "games": 11726,
+      "pv": [
+        "f8b4",
+        "e2e3",
+        "e8g8"
+      ],
+      "score_cp": 25,
+      "mate": null,
+      "en": "The knight supports a pawn advance to e4 and controls d5. Its new square also lies on a diagonal to the king on e1, which gives Black the option of pinning it with the bishop.",
+      "ko": "c3 나이트는 e4로 나올 폰을 지켜 줄 수 있고 d5도 통제합니다. 다만 c3와 e1 킹 사이의 d2가 비어 있어, 흑에게는 비숍으로 이 나이트를 핀에 묶을 기회가 생깁니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -",
+      "uci": "d7d5",
+      "games": 11552,
+      "pv": [
+        "e4e5",
+        "c8f5",
+        "g1f3"
+      ],
+      "score_cp": 41,
+      "mate": null,
+      "en": "The d5 pawn attacks e4, with the c6 pawn ready to recapture if White exchanges. In the example White instead advances to e5. With d7 now clear, Black develops the c8 bishop outside the pawn chain to f5.",
+      "ko": "d5 폰이 e4를 공격하고, 뒤에서는 c6 폰이 교환에 대비합니다. 예시에서 백은 e폰을 e5로 전진시킵니다. 흑은 d7이 비면서 열린 길을 따라 c8 비숍을 폰 사슬 밖의 f5로 꺼냅니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -",
+      "uci": "e7e6",
+      "games": 11422,
+      "pv": [
+        "b1c3",
+        "b8c6",
+        "d2d4"
+      ],
+      "score_cp": 43,
+      "mate": null,
+      "en": "The e-pawn clears e7 for the f8 bishop and supports a future push to d5. Black can challenge White's e4 pawn with the d-pawn even if the c-pawn is exchanged on d4 first.",
+      "ko": "e폰을 움직여 f8 비숍의 길을 열고 d5 전진을 준비합니다. 먼저 c폰을 d4에서 교환하더라도 흑에게는 d폰을 밀어 백 e4 폰에 도전할 방법이 남습니다."
+    },
+    {
+      "epd": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -",
+      "uci": "e7e6",
+      "games": 10860,
+      "pv": [
+        "b1c3",
+        "g8f6",
+        "c1g5"
+      ],
+      "score_cp": 33,
+      "mate": null,
+      "en": "White's c4 pawn attacks d5. Supporting d5 with the e-pawn means Black can answer an exchange there with a pawn and keep a foothold in the center. The bishop on c8 now has less room along its diagonal.",
+      "ko": "백 c4 폰이 d5를 공격하자 흑은 e폰으로 d5를 지킵니다. 백이 교환해 와도 폰으로 되잡아 중앙에 거점을 남길 수 있습니다. 그 대가로 c8 비숍의 대각선이 e6에서 막힙니다."
+    },
+    {
+      "epd": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -",
+      "uci": "a7a6",
+      "games": 10402,
+      "pv": [
+        "b5a4",
+        "g8f6",
+        "e1g1"
+      ],
+      "score_cp": 38,
+      "mate": null,
+      "en": "The a-pawn attacks the bishop that is putting pressure on the c6 knight. A retreat to a4 preserves that pressure, while a capture on c6 gives up the bishop to remove a defender of e5.",
+      "ko": "a폰으로 c6 나이트를 겨누는 비숍을 공격합니다. 백은 a4로 물러나 압박을 유지할 수도 있고, c6에서 교환해 비숍을 내주는 대신 e5 폰의 수비 기물을 없앨 수도 있습니다."
+    },
+    {
+      "epd": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+      "uci": "b5a4",
+      "games": 9950,
+      "pv": [
+        "g8f6",
+        "e1g1",
+        "f6e4"
+      ],
+      "score_cp": 41,
+      "mate": null,
+      "en": "The bishop escapes the a6 pawn while keeping c6 in its sights along a4–b5–c6. Black can close that diagonal with a pawn on b5, but doing so requires another queenside pawn move.",
+      "ko": "비숍이 a6 폰의 공격을 피하면서 a4–b5–c6 대각선으로 여전히 나이트를 겨눕니다. 흑은 b폰까지 b5로 밀어야 폰으로 이 대각선을 막을 수 있습니다."
+    },
+    {
+      "epd": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+      "uci": "f1c4",
+      "games": 9827,
+      "pv": [
+        "f8c5",
+        "e1g1",
+        "g8f6"
+      ],
+      "score_cp": 32,
+      "mate": null,
+      "en": "The bishop points at f7, where the king is the pawn's only defender. Moving the bishop also clears f1. In the example White uses the very next turn to castle, bringing the king away from the center.",
+      "ko": "비숍이 c4에서 흑 킹만 지키는 f7 폰을 겨눕니다. 전개하면서 f1을 비운 것도 중요합니다. 예시에서 백은 바로 다음 차례에 캐슬링해 킹을 중앙에서 옮깁니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -",
+      "uci": "g7g6",
+      "games": 9491,
+      "pv": [
+        "b1c3",
+        "f8g7",
+        "e2e4"
+      ],
+      "score_cp": 59,
+      "mate": null,
+      "en": "The g-pawn makes room on g7 for the bishop. The diagonal from g7 leads toward White's d4 pawn, and the knight on f6 can eventually move to uncover the bishop's line.",
+      "ko": "g폰을 밀어 비숍이 들어갈 g7을 비웁니다. g7에서 뻗는 긴 대각선 위에는 백의 d4 폰이 있습니다. 흑 f6 나이트가 나중에 자리를 옮기면 비숍의 시야가 그쪽으로 열립니다."
+    },
+    {
+      "epd": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq -",
+      "uci": "a7a6",
+      "games": 9305,
+      "pv": [
+        "h2h3",
+        "e7e5",
+        "d4e2"
+      ],
+      "score_cp": 36,
+      "mate": null,
+      "en": "Both white knights can jump to b5, so Black takes that square under pawn control. The point shows up after Black plays ...e5 in the example. The knight on d4 is attacked and retreats to e2, with the a6 pawn guarding b5.",
+      "ko": "백의 두 나이트가 모두 뛰어들 수 있는 b5를 흑 a폰이 견제합니다. 예시에서 흑이 e5로 폰을 밀자 d4 나이트가 공격받습니다. b5로 가면 a6 폰에 잡힐 수 있으므로 백은 e2로 물러납니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -",
+      "uci": "f8b4",
+      "games": 8721,
+      "pv": [
+        "e2e3",
+        "e8g8",
+        "c1d2"
+      ],
+      "score_cp": 21,
+      "mate": null,
+      "en": "The bishop pins the c3 knight to the king on e1. That takes away the knight's ability to support a pawn advance to e4. In the example White puts the c1 bishop on d2, interposing another piece between the knight and its king so the knight can move again.",
+      "ko": "b4 비숍이 c3 나이트를 e1 킹에 핀으로 묶습니다. 백이 e폰을 e4로 밀어도 이 나이트는 움직여서 지켜 줄 수 없습니다. 예시에서 백이 c1 비숍을 d2에 놓으면 나이트와 킹 사이를 비숍이 막아 주므로 나이트가 다시 움직일 수 있습니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -",
+      "uci": "d7d5",
+      "games": 7951,
+      "pv": [
+        "c1g5",
+        "h7h6",
+        "g5f6"
+      ],
+      "score_cp": 31,
+      "mate": null,
+      "en": "The d-pawn attacks c4, controls e4 and is defended by both e6 and the f6 knight. White has a way to put pressure on one of those defenders. In the example the bishop goes to g5 and exchanges for the knight on f6.",
+      "ko": "d5 폰이 c4 폰을 공격하고 e4도 통제합니다. e6 폰과 f6 나이트가 모두 d5를 지킵니다. 예시에서 백은 비숍을 g5로 보낸 뒤 f6 나이트와 교환해 수비 기물 하나를 없앱니다."
+    },
+    {
+      "epd": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq -",
+      "uci": "b1c3",
+      "games": 7716,
+      "pv": [
+        "c7c5",
+        "c4d5",
+        "f6d5"
+      ],
+      "score_cp": 32,
+      "mate": null,
+      "en": "The knight joins the c4 pawn in attacking d5 while the f3 knight keeps d4 defended. The pressure survives a pawn exchange. In the example Black recaptures on d5 with a knight, which the c3 knight now attacks.",
+      "ko": "c3 나이트와 c4 폰이 함께 흑 d5 폰을 공격하는 동안 f3 나이트는 백 d4 폰을 지킵니다. 예시처럼 c4 폰이 d5에서 교환돼도 압박은 이어집니다. d5로 되잡아 들어온 흑 나이트 역시 c3 나이트의 공격을 받습니다."
+    },
+    {
+      "epd": "rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w KQkq -",
+      "uci": "g2g3",
+      "games": 7596,
+      "pv": [
+        "g7g6",
+        "f1g2",
+        "f8g7"
+      ],
+      "score_cp": 20,
+      "mate": null,
+      "en": "This pawn move opens g2 for the bishop. Once the bishop reaches g2, moving the f3 knight can uncover a diagonal attack on Black's d5 pawn.",
+      "ko": "g2를 비워 f1 비숍을 긴 대각선에 배치할 준비를 합니다. 비숍이 g2에 자리 잡은 뒤 f3 나이트가 움직이면, 비숍의 공격선이 흑 d5 폰까지 이어집니다."
+    },
+    {
+      "epd": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq -",
+      "uci": "g8f6",
+      "games": 7403,
+      "pv": [
+        "e1g1",
+        "f6e4",
+        "d2d4"
+      ],
+      "score_cp": 43,
+      "mate": null,
+      "en": "Black develops with an attack on e4 while the white bishop still eyes c6. In the example White castles and lets the knight capture on e4, then pushes d4 to attack Black's e5 pawn in return.",
+      "ko": "흑은 a4 비숍이 c6을 겨누는 동안 다른 나이트를 꺼내 e4 폰을 공격합니다. 예시에서 백은 먼저 캐슬링하고 e4 폰을 잡게 둡니다. 그런 다음 d폰을 밀어 흑 e5 폰을 역공합니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1p1ppp/4p3/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -",
+      "uci": "c5d4",
+      "games": 7123,
+      "pv": [
+        "f3d4",
+        "b8c6",
+        "b1c3"
+      ],
+      "score_cp": 48,
+      "mate": null,
+      "en": "The c-pawn removes White's d-pawn and leaves the c-file. If White recaptures with the knight, Black retains both central pawns and has a half-open c-file facing the pawn on c2.",
+      "ko": "흑의 c폰이 백 d폰을 잡으면서 c파일을 떠납니다. 백이 나이트로 되잡으면 흑은 d폰과 e폰을 모두 보유한 채, 흑 폰이 없는 c파일을 이용해 룩으로 상대 c2 폰을 노릴 수 있습니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1p1ppp/4p3/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -",
+      "uci": "d2d4",
+      "games": 7106,
+      "pv": [
+        "c5d4",
+        "f3d4",
+        "b8c6"
+      ],
+      "score_cp": 44,
+      "mate": null,
+      "en": "White challenges c5 before Black can occupy d5 with a pawn. The example shows the value of having a knight on f3. When the c-pawn captures on d4, that knight can immediately recapture in the center, and d2 is clear for the c1 bishop.",
+      "ko": "백은 흑이 d5에 폰을 세우기 전에 c5 폰에 도전합니다. 예시에서 흑 c폰이 d4에서 잡자, 미리 f3에 전개해 둔 나이트가 곧바로 중앙에서 되잡습니다. d2도 비어 c1 비숍이 나올 길이 열립니다."
+    },
+    {
+      "epd": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -",
+      "uci": "b1c3",
+      "games": 6988,
+      "pv": [
+        "d7d5",
+        "g1f3",
+        "f8g7"
+      ],
+      "score_cp": 37,
+      "mate": null,
+      "en": "The knight on c3 supports a pawn advance to e4, a square Black's f6 knight controls. In the example Black immediately plays ...d5. That adds a pawn's attack on e4 and challenges White's c4 pawn at the same time.",
+      "ko": "흑 f6 나이트가 통제하는 e4를 백도 c3 나이트로 지켜 e폰을 전진시킬 준비를 합니다. 예시에서는 흑이 곧바로 d5에 폰을 세웁니다. e4를 한 번 더 통제하면서 백 c4 폰까지 공격하는 대응입니다."
+    },
+    {
+      "epd": "rnbqkbnr/pp1p1ppp/4p3/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq -",
+      "uci": "f3d4",
+      "games": 6943,
+      "pv": [
+        "a7a6",
+        "f1d3",
+        "g8f6"
+      ],
+      "score_cp": 53,
+      "mate": null,
+      "en": "Recapturing puts the knight on a central square while the pawn on e4 stays in place. That remaining pawn still needs care. In the example White's bishop on d3 is already defending it when Black's knight comes to f6.",
+      "ko": "나이트로 되잡으면 중앙 d4에 기물이 자리 잡고 e4 폰도 그대로 남습니다. 다만 이 폰은 따로 지켜야 합니다. 예시에서 흑 나이트가 f6에 나와 e4를 공격할 때, 백은 이미 d3 비숍으로 그 폰을 지키고 있습니다."
+    },
+    {
+      "epd": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -",
+      "uci": "b1c3",
+      "games": 6344,
+      "pv": [
+        "g8f6",
+        "c4d5",
+        "e6d5"
+      ],
+      "score_cp": 35,
+      "mate": null,
+      "en": "The knight joins the c4 pawn in attacking d5. In the example White exchanges pawns on d5 and Black recaptures with the e6 pawn. The pawn now on d5 has changed, but the knight on c3 still attacks it.",
+      "ko": "c4 폰에 이어 c3 나이트도 d5 폰을 공격합니다. 예시처럼 백이 d5에서 잡고 흑이 e6 폰으로 되잡으면, d5에 서 있는 폰은 바뀌어도 그 칸을 겨누는 백 나이트의 압박은 그대로 남습니다."
+    }
+  ]
+}

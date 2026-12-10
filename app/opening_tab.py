@@ -8,7 +8,7 @@ from enum import Enum
 from typing import Optional
 
 import chess
-from PySide6.QtCore import QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import QRectF, QSignalBlocker, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath
 from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel,
                                QLineEdit, QPushButton, QScrollArea,
@@ -18,8 +18,11 @@ from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel,
 
 from . import theme
 from .board_widget import BoardWidget
+from .engine_lessons import engine_lesson
 from .i18n import tr
 from .opening_book import BookMove, OpeningBook, OpeningLine, load_book
+from .opening_commentary import describe_move
+from .opening_notes import opening_note
 
 DRAW_COLOR = "#8b95a5"
 
@@ -256,6 +259,7 @@ class OpeningStudyTab(QWidget):
 
         self._board = chess.Board()
         self._history: list[chess.Move] = []
+        self._note_history: Optional[tuple[chess.Move, ...]] = None
         self._epds: list[str] = [self._board.epd()]
         self._mode = Mode.EXPLORE
         self._line: Optional[OpeningLine] = None
@@ -323,6 +327,32 @@ class OpeningStudyTab(QWidget):
         self.line_label.setObjectName("SubtleLabel")
         self.line_label.setWordWrap(True)
         side.addWidget(self.line_label)
+
+        note_row = QHBoxLayout()
+        note_title = QLabel(tr("MOVE EXPLANATION"))
+        note_title.setObjectName("SectionTitle")
+        note_row.addWidget(note_title)
+        self.note_selector = QComboBox()
+        self.note_selector.setAccessibleName(tr("Choose a played move"))
+        self.note_selector.setToolTip(tr("Choose a played move"))
+        self.note_selector.setPlaceholderText("—")
+        self.note_selector.currentIndexChanged.connect(self._show_move_note)
+        note_row.addWidget(self.note_selector, 1)
+        side.addLayout(note_row)
+        self.note_label = QLabel()
+        self.note_label.setWordWrap(True)
+        self.note_label.setTextFormat(Qt.PlainText)
+        side.addWidget(self.note_label)
+        self.engine_line_label = QLabel()
+        self.engine_line_label.setObjectName("SubtleLabel")
+        self.engine_line_label.setWordWrap(True)
+        self.engine_line_label.setTextFormat(Qt.PlainText)
+        side.addWidget(self.engine_line_label)
+        self.reveal_note_button = QPushButton(tr("Show full explanation"))
+        self.reveal_note_button.setToolTip(tr("Read the full note and see the engine continuation"))
+        self.reveal_note_button.clicked.connect(
+            lambda: self._show_move_note(self.note_selector.currentIndex(), reveal=True))
+        side.addWidget(self.reveal_note_button)
 
         stats_title = QLabel(tr("MASTERS RESULTS  ·  W / D / B"))
         stats_title.setObjectName("SectionTitle")
@@ -459,7 +489,7 @@ class OpeningStudyTab(QWidget):
             self.name_label.setText(tr("Starting position") if not self._history
                                     else tr("Unnamed position"))
 
-        self.line_label.setText(self._san_breadcrumb())
+        self._refresh_move_text()
 
         if info is not None and info.total > 0:
             self.tri_bar.set_values(info.white, info.draws, info.black)
@@ -476,17 +506,64 @@ class OpeningStudyTab(QWidget):
         self.back_button.setEnabled(bool(self._history))
         self.continue_button.setEnabled(not self._board.is_game_over())
 
-    def _san_breadcrumb(self) -> str:
-        if not self._history:
-            return "—"
+    def _refresh_move_text(self):
+        history = tuple(self._history)
+        if history == self._note_history:
+            return
+        self._note_history = history
         board = chess.Board()
         parts = []
-        for i, move in enumerate(self._history):
-            if i % 2 == 0:
-                parts.append(f"{i // 2 + 1}.")
-            parts.append(board.san(move))
+        entries = []
+        for move in history:
+            san = board.san(move)
+            prefix = f"{board.fullmove_number}." if board.turn else f"{board.fullmove_number}..."
+            if board.turn:
+                parts.append(prefix)
+            parts.append(san)
+            entries.append(f"{prefix} {san}")
             board.push(move)
-        return " ".join(parts)
+        self.line_label.setText(" ".join(parts) or "—")
+        with QSignalBlocker(self.note_selector):
+            self.note_selector.clear()
+            self.note_selector.addItems(entries)
+            self.note_selector.setCurrentIndex(len(entries) - 1)
+        self.note_selector.setEnabled(bool(entries))
+        self._show_move_note(self.note_selector.currentIndex())
+
+    def _show_move_note(self, index: int, *, reveal: bool = False):
+        self.engine_line_label.clear()
+        self.engine_line_label.hide()
+        self.reveal_note_button.hide()
+        self.note_label.setToolTip("")
+        if index < 0:
+            self.note_label.setText(tr("Explanations appear as moves are played."))
+            return
+        before = self._board.copy()
+        while len(before.move_stack) > index:
+            before.pop()
+        move = self._history[index]
+        lesson = engine_lesson(before, move)
+        if lesson is None:
+            self.note_label.setText(opening_note(before, move) or describe_move(before, move))
+            return
+        if self._mode == Mode.DRILL and not reveal:
+            self.note_label.setText(describe_move(before, move))
+            self.reveal_note_button.show()
+            return
+
+        self.note_label.setText(lesson.note)
+        source = tr("AI-written note. {engine} calculated the example at depth {depth} "
+                    "and evaluated the position after the move at {score} for White. "
+                    "This move appeared {games} times in master play.",
+                    engine=lesson.engine_name, depth=lesson.depth, score=lesson.white_evaluation,
+                    games=f"{lesson.games:,}")
+        self.note_label.setToolTip(source)
+        if lesson.pv:
+            before.push(move)
+            self.engine_line_label.setText(tr("Stockfish example · {line}",
+                                              line=before.variation_san(lesson.pv)))
+            self.engine_line_label.setToolTip(source)
+            self.engine_line_label.show()
 
     def _update_arrows(self, moves: list[BookMove]):
         if not self._show_arrows or self._mode == Mode.DRILL:
@@ -631,6 +708,7 @@ class OpeningStudyTab(QWidget):
         self._drill_line = None
         self.drill_button.setText(tr("Start drill"))
         self.board_widget.set_movable_colors([chess.WHITE, chess.BLACK])
+        self._show_move_note(self.note_selector.currentIndex())
         if not silent:
             self.feedback_label.setText(tr("Drill stopped — free exploration."))
             self._refresh()

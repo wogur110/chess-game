@@ -84,6 +84,13 @@ python main.py
 - **Full ECO tree built in** — 3,726 named lines, 148 families, searchable.
 - **Master-game statistics** — win/draw/loss rates and per-move popularity
   from TWIC games (both players 2200+), transposition-aware (EPD-keyed).
+- **Move explanations** — the 50 most frequent position-and-move pairs in the
+  master games have AI-written strategy notes and sample Stockfish 18
+  continuations. Hover over a note for the position's evaluation from White's
+  perspective and the move's frequency. In a drill, select **Show full
+  explanation** to reveal the example. Other positions have written opening
+  notes or explanations of the changes on the board. Select an earlier move
+  to reread its note.
 - **Demo and drill** — step through any line, then drill it as White or Black
   (wrong moves get the correct arrow and a miss counter), or drill freely
   against the whole book. One click continues the position vs the AI.
@@ -191,3 +198,10 @@ saves/                   saved games and replay backups (PGN)
   thanks to TWIC for keeping these archives free.
 - `app/data/openings.json.gz` is committed, so users never need to rebuild
   it. To refresh: `python tools/build_opening_data.py all`.
+- `app/data/opening_lessons.json` bundles the English and Korean commentary
+  with the first three plies of a depth-16 Stockfish analysis after each move.
+  To prepare fresh writing material, run
+  `python tools/build_opening_lessons.py --notes app/data/opening_lessons.json`.
+  The tool recomputes the frequency ranking and analysis in
+  `tools/cache/opening_lesson_drafts.json`. Entries with new evidence have
+  empty text fields for the next round of writing.

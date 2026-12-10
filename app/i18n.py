@@ -196,6 +196,17 @@ TRANSLATIONS: dict[str, dict[str, str]] = {"ko": {
     "no data": "자료 없음",
     "Search openings…  (e.g. Sicilian)": "오프닝 검색…  (예: Sicilian)",
     "OPENINGS": "오프닝",
+    "MOVE EXPLANATION": "수 해설",
+    "Show full explanation": "전체 해설 보기",
+    "Read the full note and see the engine continuation": "자세한 해설과 엔진의 예시 수순을 봅니다",
+    "Stockfish example · {line}": "Stockfish 예시 수순 · {line}",
+    "AI-written note. {engine} calculated the example at depth {depth} "
+    "and evaluated the position after the move at {score} for White. "
+    "This move appeared {games} times in master play.":
+        "AI가 작성한 해설입니다. 예시 수순은 {engine}의 깊이 {depth} 분석 결과이며, "
+        "이 수를 둔 직후의 평가는 백 기준 {score}입니다. 마스터 기보에 {games}회 등장했습니다.",
+    "Choose a played move": "해설을 읽을 수를 고르세요",
+    "Explanations appear as moves are played.": "한 수 두면 여기에 해설이 표시됩니다.",
     "Starting position": "시작 포지션",
     "Unnamed position": "이름 없는 포지션",
     "  ·  out of book": "  ·  북 범위 밖",
@@ -399,4 +410,65 @@ TRANSLATIONS: dict[str, dict[str, str]] = {"ko": {
     "Missed a free capture": "공짜 기물을 안 잡음",
     "Missed a fork": "포크를 놓침",
     "Other": "기타",
+
+    # ---- position-based move commentary ----
+    "pawn": "폰",
+    "knight": "나이트",
+    "bishop": "비숍",
+    "rook": "룩",
+    "queen": "퀸",
+    "king": "킹",
+    "{first} and {last}": "{first}, {last}",
+    "Castling brings the king to {king} and the rook to {rook}.":
+        "캐슬링으로 킹은 {king} 칸에, 룩은 {rook} 칸에 자리 잡습니다.",
+    "The pawn captures on {square} and promotes to a {piece}.":
+        "폰이 {square} 칸에서 상대 기물을 잡으며 승격합니다. 새 기물은 {piece}입니다.",
+    "The pawn promotes to a {piece} on {square}.":
+        "폰이 마지막 줄의 {square} 칸에서 승격합니다. 새 기물은 {piece}입니다.",
+    "The pawn captures en passant, landing on {square} and removing the pawn on {victim}.":
+        "내 폰이 {square} 칸으로 비스듬히 전진하면서 {victim} 칸의 상대 폰을 앙파상으로 잡습니다.",
+    "This captures the opposing {piece} on {square}.":
+        "잡힌 기물은 {square} 칸에 있던 상대 {piece}입니다.",
+    "The pawn occupies {square} in the center.":
+        "폰이 중앙의 {square} 칸을 차지합니다.",
+    "The knight develops from the back rank to {square}.":
+        "나이트를 맨 뒷줄에서 {square} 칸으로 전개합니다.",
+    "The bishop develops from the back rank to {square}.":
+        "비숍을 맨 뒷줄에서 {square} 칸으로 전개합니다.",
+    "This is checkmate. The king has no legal way out of check.":
+        "체크메이트입니다. 상대는 어떤 수로도 체크에서 벗어날 수 없습니다.",
+    "Two pieces give check at once. The king must move.":
+        "두 기물이 동시에 체크를 겁니다. 상대는 킹을 움직여야 합니다.",
+    "The {piece} on {square} gives check. The opponent must answer it.":
+        "{square} 칸의 {piece} 때문에 체크입니다. 상대는 먼저 체크를 해소해야 합니다.",
+    "This answers the check on the king.":
+        "이 수로 내 킹에 걸린 체크를 해소합니다.",
+    "The {piece} on {square} is pinned to its king and cannot leave that line.":
+        "{square} 칸의 상대 {piece}에 핀이 걸립니다. 뒤에 킹이 있어서 그 선을 벗어날 수 없습니다.",
+    "The {piece} on {square} attacks several pieces at once ({targets}).":
+        "{square} 칸의 {piece} 하나로 여러 상대 기물을 동시에 공격합니다({targets}).",
+    "The {attacker} on {dest} attacks the {piece} on {target}.":
+        "{dest} {attacker}의 표적은 {target} 칸의 상대 {piece}입니다.",
+    "Moving the king gives up the right to castle for the rest of the game.":
+        "킹을 움직였으므로 이번 대국에서는 더 이상 캐슬링할 수 없습니다.",
+    "Moving this rook gives up the right to castle on the kingside.":
+        "이 룩을 움직였으므로 이번 대국에서는 킹사이드 캐슬링을 할 수 없습니다.",
+    "Moving this rook gives up the right to castle on the queenside.":
+        "이 룩을 움직였으므로 이번 대국에서는 퀸사이드 캐슬링을 할 수 없습니다.",
+    "The {piece} leaves {origin}, escaping the attack from {attacker}.":
+        "{origin} 칸을 떠나 {attacker} 쪽에서 오는 공격을 피합니다.",
+    "Vacating {origin} opens a diagonal for the bishop on {bishop}.":
+        "{origin} 칸을 비워 {bishop} 비숍이 나갈 대각선을 엽니다.",
+    "From {square}, the piece now covers {center} in the center.":
+        "이제 {square} 칸에서 중앙의 {center} 칸을 제어합니다.",
+    "On the {file}-file, the rook has no pawns of either color in its way.":
+        "룩이 놓인 {file} 파일에는 양쪽 모두 폰이 없습니다.",
+    "The rook sits on the half-open {file}-file, with no friendly pawn on it.":
+        "룩이 놓인 {file} 파일에는 내 폰이 없고 상대 폰만 남아 있습니다.",
+    "From {square}, the piece now supports the friendly {piece} on {target}.":
+        "이제 {square} 칸에서 {target} 칸의 아군 {piece}에 수비를 보탭니다.",
+    "From {square}, the pawn covers {targets}.":
+        "이제 {square} 폰이 {targets} 칸을 제어합니다.",
+    "The {piece} moves from {origin} to {square}.":
+        "{piece}의 위치가 {origin} 칸에서 {square} 칸으로 바뀝니다.",
 }}

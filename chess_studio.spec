@@ -19,6 +19,7 @@ a = Analysis(
     pathex=[],
     binaries=engine_binaries,
     datas=[("app/data/openings.json.gz", "app/data"),
+           ("app/data/opening_lessons.json", "app/data"),
            ("app/data/puzzles_rush.json.gz", "app/data"),
            ("app/data/sounds", "app/data/sounds")],
     hiddenimports=[],
